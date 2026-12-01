@@ -354,6 +354,15 @@ vmap <BS> <Plug>NERDCommenterSexy
 let g:ycm_auto_hover=""
 nmap <F1> <plug>(YCMHover)
 
+" Bundled clangd ships without its builtin headers (stddef.h...); use system clangd
+let g:ycm_clangd_binary_path = '/usr/bin/clangd'
+" Feed ctags identifiers to YCM (tags need --fields=+l)
+let g:ycm_collect_identifiers_from_tags_files = 1
+" Treat all .h as C (header tags share the 'c' identifier pool with .c files)
+let g:c_syntax_for_h = 1
+" Search for tags upward from the file's dir and from cwd
+set tags=./tags;,./TAGS;,tags;,TAGS;
+
 call plug#begin()
 " Automatically adjusts shiftwidth, tabstop, and expandtab per project/file.
 Plug 'tpope/vim-sleuth'
